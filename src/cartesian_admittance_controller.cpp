@@ -669,12 +669,12 @@ void CartesianAdmittanceController::setStiffnessAndDamping() {
   damping.setZero();
   // For each axis, use explicit damping if > 0, otherwise compute from stiffness
   damping.diagonal()
-    << (params_.task.d_pos_x > 0 ? params_.task.d_pos_x : 2.0 * std::sqrt(params_.task.k_pos_x)),
-    (params_.task.d_pos_y > 0 ? params_.task.d_pos_y : 2.0 * std::sqrt(params_.task.k_pos_y)),
-    (params_.task.d_pos_z > 0 ? params_.task.d_pos_z : 2.0 * std::sqrt(params_.task.k_pos_z)),
-    (params_.task.d_rot_x > 0 ? params_.task.d_rot_x : 2.0 * std::sqrt(params_.task.k_rot_x)),
-    (params_.task.d_rot_y > 0 ? params_.task.d_rot_y : 2.0 * std::sqrt(params_.task.k_rot_y)),
-    (params_.task.d_rot_z > 0 ? params_.task.d_rot_z : 2.0 * std::sqrt(params_.task.k_rot_z));
+    << (params_.task.d_pos_x > 0 ? params_.task.d_pos_x : 2.0 * std::sqrt(stiffness(0, 0))),
+    (params_.task.d_pos_y > 0 ? params_.task.d_pos_y : 2.0 * std::sqrt(stiffness(1, 1))),
+    (params_.task.d_pos_z > 0 ? params_.task.d_pos_z : 2.0 * std::sqrt(stiffness(2, 2))),
+    (params_.task.d_rot_x > 0 ? params_.task.d_rot_x : 2.0 * std::sqrt(stiffness(3, 3))),
+    (params_.task.d_rot_y > 0 ? params_.task.d_rot_y : 2.0 * std::sqrt(stiffness(4, 4))),
+    (params_.task.d_rot_z > 0 ? params_.task.d_rot_z : 2.0 * std::sqrt(stiffness(5, 5)));
 
   nullspace_stiffness.setZero();
   nullspace_damping.setZero();
