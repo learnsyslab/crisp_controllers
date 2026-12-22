@@ -90,11 +90,11 @@ where:
 -  \( \mathbf{M}_\text{adm} \)  is the virtual inertia matrix (\(6 \times 6\) diagonal), controls how quickly the system responds.
 -  \( \mathbf{D}_\text{adm} \)  is the virtual damping matrix (\(6 \times 6\) diagonal), controls oscillation suppression.
 -  \( \mathbf{K}_\text{adm} \)  is the virtual stiffness matrix (\(6 \times 6\) diagonal), controls how strongly the system returns to \( \mathbf{x}_\text{desired} \).
--  \( \mathbf{F}_\text{ext} \)  is the external wrench from the F/T sensor topic, transformed from the sensor measurement frame to world-aligned frame using Pinocchio's `changeReferenceFrame`.
+-  \( \mathbf{F}_\text{ext} \)  is the external wrench from the F/T sensor topic, transformed from the sensor measurement frame to the world-aligned end-effector frame using Pinocchio's `changeReferenceFrame`.
 -  \( \mathbf{x}_\text{desired} \)  is the commanded target pose (from `target_pose` topic).
 
 !!! note
-    This requires an **external F/T sensor** (or the robot's built-in external wrench estimation, e.g. as provided by Franka manipulators). The URDF must include a separate frame for the F/T sensor measurement — the controller transforms the measured force from the local sensor frame to the world-aligned Pinocchio frame.
+    This requires an **external F/T sensor** (or the robot's built-in external wrench estimation, e.g. as provided by Franka manipulators). The URDF must include a separate frame for the F/T sensor measurement — the controller transforms the measured wrench from the local sensor frame to the world-aligned end-effector frame. The torque therefore has to be given about the origin of `ft_sensor.frame`. For the estimate of a Franka arm, use `external_wrench_in_stiffness_frame` with a frame at the stiffness frame, and not `external_wrench_in_base_frame`: that one has the axes of the base, but its torque is not about the origin of the base.
 
 **Integration** uses semi-implicit Euler on the SE(3) manifold at each control cycle:
 
