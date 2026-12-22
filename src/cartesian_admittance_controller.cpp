@@ -156,12 +156,15 @@ CartesianAdmittanceController::update(const rclcpp::Time & time, const rclcpp::D
   Eigen::Vector<double, 6> adm_error;
   adm_error << adm_pos_error, adm_rot_error;
 
-  // 9. Transform F/T wrench from sensor (LOCAL) frame to LOCAL_WORLD_ALIGNED frame
+  // 9. Transform F/T wrench from the sensor (LOCAL) frame to the end effector
+  // (LOCAL_WORLD_ALIGNED). The admittance state is the end effector pose, so the torque has to be
+  // taken about the end effector origin and not about the sensor origin.
   pinocchio::SE3 ft_sensor_pose = data_.oMf[ft_sensor_frame_id];
   pinocchio::Force ft_local(ft_wrench_.head(3), ft_wrench_.tail(3));
-  pinocchio::Force ft_world = pinocchio::Force::Zero();
-  pinocchio::changeReferenceFrame(
-    ft_sensor_pose, ft_local, pinocchio::LOCAL, pinocchio::LOCAL_WORLD_ALIGNED, ft_world);
+  pinocchio::Force ft_origin =
+    pinocchio::changeReferenceFrame(ft_sensor_pose, ft_local, pinocchio::LOCAL, pinocchio::WORLD);
+  pinocchio::Force ft_world = pinocchio::changeReferenceFrame(
+    end_effector_pose, ft_origin, pinocchio::WORLD, pinocchio::LOCAL_WORLD_ALIGNED);
   Eigen::Vector<double, 6> ft_wrench_world = ft_world.toVector();
 
   // 10. Admittance dynamics: accel = M_inv * (F_ext - D * vel + K * error)

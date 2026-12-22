@@ -215,6 +215,17 @@ if(BUILD_TESTING)
   target_link_libraries(test_pseudo_inverse
     Eigen3::Eigen
   )
+
+  # Runs the controller itself, which needs the ros2_control API after humble
+  if(TARGET controller_interface::controller_interface)
+    ament_add_gtest(test_cartesian_admittance_controller
+      tests/test_cartesian_admittance_controller.cpp
+    )
+    target_link_libraries(test_cartesian_admittance_controller
+      ${PROJECT_NAME}
+      cartesian_admittance_controller_parameters
+    )
+  endif()
 endif()
 
 ament_package()
