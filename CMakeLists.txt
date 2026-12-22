@@ -215,6 +215,18 @@ if(BUILD_TESTING)
   target_link_libraries(test_pseudo_inverse
     Eigen3::Eigen
   )
+
+  # Runs the controllers themselves, which needs the ros2_control API after humble
+  if(TARGET controller_interface::controller_interface)
+    ament_add_gtest(test_joint_limit_repulsion
+      tests/test_joint_limit_repulsion.cpp
+    )
+    target_link_libraries(test_joint_limit_repulsion
+      ${PROJECT_NAME}
+      cartesian_controller_parameters
+      cartesian_admittance_controller_parameters
+    )
+  endif()
 endif()
 
 ament_package()
