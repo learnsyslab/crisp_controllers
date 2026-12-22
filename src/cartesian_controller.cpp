@@ -174,8 +174,8 @@ CartesianController::update(const rclcpp::Time & time, const rclcpp::Duration & 
     tau_task << J.transpose() * (stiffness * error - damping * (J * dq));
   }
 
-  if (model_.nq != model_.nv) {
-    // TODO(placeholder): Then we have some continouts joints, not being handled for now
+  if (model_.nq != model_.nv || !params_.joint_limit_repulsion.enabled) {
+    // TODO(placeholder): With nq != nv we have some continouts joints, not being handled for now
     tau_joint_limits = Eigen::VectorXd::Zero(model_.nv);
   } else {
     tau_joint_limits = get_joint_limit_torque(

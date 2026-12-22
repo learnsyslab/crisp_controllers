@@ -242,7 +242,7 @@ CartesianAdmittanceController::update(const rclcpp::Time & time, const rclcpp::D
   }
 
   // 15. All compensation torques (same as CartesianController)
-  if (model_.nq != model_.nv) {
+  if (model_.nq != model_.nv || !params_.joint_limit_repulsion.enabled) {
     tau_joint_limits = Eigen::VectorXd::Zero(model_.nv);
   } else {
     tau_joint_limits = get_joint_limit_torque(
